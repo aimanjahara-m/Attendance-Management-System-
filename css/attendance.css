@@ -1,0 +1,281 @@
+/* Global reset and variable definitions */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    --fontsize: .8rem; /* for screen less than 600px */
+    --gap: .3rem;
+    --padding: .4rem;
+    transition: none; /* Remove all transitions */
+}
+
+/* Center the page content */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main page layout */
+.page {    
+    width: min(1200px, 95%);
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+        "header-area"
+        "session-area"
+        "classlist-area"
+        "classdetails-area"
+        "studentlist-area";
+    padding-top: calc(var(--padding) * 8);
+    padding-bottom: calc(var(--padding) * 8);
+    border-bottom: solid black 1px;
+}
+
+/* Header area layout */
+.header-area {
+    grid-area: header-area; 
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "logo-area logout-area";
+    gap: var(--gap);
+    padding: var(--padding);
+    border-bottom: solid 1px pink;
+}
+
+.logo-area {
+    grid-area: logo-area;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+}
+
+.logout-area {
+    grid-area: logout-area;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+
+/* Session area layout */
+.session-area {
+    grid-area: session-area; 
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: .5fr 1fr;
+    grid-template-areas: 
+        "label-area"
+        "dropdown-area";
+    gap: var(--gap);
+    padding: var(--padding);
+    border-bottom: solid 1px pink;
+}
+
+.label-area {
+    grid-area: label-area;
+    font-size: calc(var(--fontsize) * .8);
+    padding-left: calc(var(--padding) * .6);
+}
+
+.dropdown-area {
+    grid-area: dropdown-area;
+    font-size: calc(var(--fontsize) * 1);
+    padding-top: var(--padding);
+    padding-bottom: var(--padding);
+}
+
+/* Class list layout */
+.classlist-area {
+    grid-area: classlist-area; 
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+    padding: var(--padding);
+    justify-content: center;
+    align-items: center;
+    border-bottom: solid 1px pink;
+}
+
+/* Class details layout */
+.classdetails-area {
+    grid-area: classdetails-area; 
+    gap: var(--gap);
+    padding: var(--padding);
+    border-bottom: solid 1px pink;
+    text-transform: uppercase;
+}
+
+/* Student list layout */
+.studentlist-area {
+    grid-area: studentlist-area; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--gap);
+    padding: var(--padding);
+    border-bottom: solid 1px pink;
+}
+
+/* Button styling */
+.button {
+    background-color: #4CAF50; /* Green */
+    border: none;
+    color: white;
+    padding: var(--padding);
+    text-align: center;
+    display: inline-block;
+    font-size: var(--fontsize);
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer;
+}
+
+.redclose {
+    background-color: #a1190c;
+    color: rgb(255, 255, 255);
+    min-width: calc(2 * var(--fontsize));
+    min-height: calc(2 * var(--fontsize));
+}
+
+.btnlogout {
+    font-size: var(--fontsize);
+    width: 5em;
+    padding: var(--padding);
+    background-color: rgb(69, 69, 211);
+    color: rgb(252, 119, 234);
+    border: solid 1px rgb(69, 69, 211);
+    border-radius: .1em;
+}
+
+.logo {
+    font-size: calc(var(--fontsize) * 2.6);
+}
+
+/* Dropdown styling */
+.ddlclass {
+    width: 100%;
+    outline: none;
+    border: none;
+    background-color: transparent;
+    border-bottom: solid 1px blue;   
+}
+
+/* Class card styling */
+.classcard {
+    font-size: calc(var(--fontsize) * 1);
+    width: 4.5em;
+    height: 4.5em;
+    border-radius: .2em;
+    background-color: rgb(0, 145, 255);
+    color: rgb(255, 255, 255);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Class details layout */
+.classdetails {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 2fr 1fr;
+    grid-template-areas:
+        "title-area title-area"
+        "code-area ondate-area";
+    gap: var(--gap);
+    font-size: var(--fontsize);
+}
+
+.title-area {
+    grid-area: title-area;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+}
+
+.code-area {
+    grid-area: code-area;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+}
+
+.ondate-area {
+    grid-area: ondate-area;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+
+.ondate-area > input {
+    font-size: var(--fontsize);
+    background-color: transparent;
+    border: none;
+    border-bottom: solid 1px blue;
+    outline: none;
+}
+
+/* Navbar styling */
+.navbar {
+    background-color: #333;
+    overflow: hidden;
+    font-size: calc(var(--fontsize) * .8);
+}
+
+.navbar a {
+    float: left;
+    display: block;
+    color: rgb(247, 240, 245);
+    text-align: center;
+    padding: calc(var(--padding) * .6) calc(var(--padding) * .6);
+    text-decoration: none;
+}
+
+/* Responsive font and layout adjustments */
+@media only screen and (min-width: 600px) {
+    * {
+        --fontsize: .9rem;
+    }
+}
+
+@media only screen and (min-width: 767px) {
+    * {
+        --fontsize: 1rem;
+    }
+
+    .session-area {
+        grid-template-columns: .5fr .5fr 1fr .5fr;
+        grid-template-rows: 1fr;
+        grid-template-areas: "... label-area dropdown-area ...";   
+    }
+
+    .label-area {
+        display: flex;
+        justify-content: end;
+        align-items: center;
+        padding-left: calc(var(--padding) * 1);
+    }
+
+    .classdetails {
+        grid-template-columns: 1fr 3fr 1fr;
+        grid-template-rows: 1fr;
+        grid-template-areas: "code-area title-area ondate-area";
+        padding-bottom: calc(var(--padding) * 1);
+        padding-top: calc(var(--padding) * 1);
+    }
+
+    .studentdetails {
+        display: grid;
+        grid-template-columns: 1fr 2fr 3fr 1fr 1fr 1fr;
+        grid-template-rows: 1fr;
+        grid-template-areas: 
+            "slno-area rollno-area name-area attended-area percent-area checkbox-area";
+    }
+
+    .dstudentdetails {
+        display: grid;
+        grid-template-columns: .5fr 2fr 7fr 1.5fr 1.5fr 7fr 1fr;
+        grid-template-rows: 1fr;
+        grid-template-areas: 
+            "dslno-area drollno-area dname-area dattended-area dpercent-area demail-area dsent-area";
+    }
+}

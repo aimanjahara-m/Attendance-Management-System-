@@ -1,0 +1,107 @@
+/* Reset default margin and padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Center the login form vertically and horizontally */
+body {
+    height: 100vh; /* Full viewport height */
+    background-color: #ebebf0; /* White background */
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+}
+
+/* Login form container */
+.loginform {
+    width: 90%; /* Set width to 90% of screen width */
+    max-width: 450px; /* Max width for larger screens */
+    height: 580px;
+    border: 2px solid #00020f; /* Dark border */
+    background-color: transparent;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Grouping for each input field */
+.inputgroup {
+    width: 85%;
+    margin-top: 15px; /* Add some spacing */
+}
+
+/* Position label below the input field */
+.inputgroup label {
+    display: block; /* Make label a block element */
+    color: rgb(21, 0, 255); /* Dark blue color */
+    font-size: 20px;
+}
+
+/* Styling the input fields */
+.inputgroup input {
+    width: 100%;
+    height: 45px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid red; /* Red underline */
+    color: black;
+    font-size: 20px;
+    outline: none; /* Remove outline on focus */
+    margin-bottom: 5px; /* Space between input and label */
+}
+
+
+
+/* Margin adjustments */
+.topmargin {
+    margin-top: 50px;
+}
+.topmarginlarge {
+    margin-top: 80px;
+}
+
+/* Call-to-action div for the login button */
+.divcallforaction {
+    width: 85%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Styling for the login button */
+.btnlogin {
+    border: 2px solid blue;
+    width: 150px;
+    height: 45px;
+    color: black;
+    border-radius: 25px;
+    cursor: pointer; /* Show pointer cursor */
+    transition: 0.2s;
+}
+
+/* Error message div */
+.diverror {
+    color: black;
+    height: 50px;
+    width: 85%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.5s;
+}
+
+/* Show error div with animation */
+.applyerrordiv {
+    opacity: 1; /* Make visible */
+    animation: falldown 0.5s ease-out;
+}
+
+/* Keyframes for error message animation */
+@keyframes falldown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
